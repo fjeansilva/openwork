@@ -68,13 +68,14 @@ import {
   removeWorkspaceRouteSession,
   sessionIdForLegacyWorkspaceInference,
   automationsRoute,
+  cockpitRoute,
   workspaceExtensionsRoute,
   workspaceSessionRoute,
 } from "./workspace-routes";
 
 export type UseWorkspaceRouteStateInput = {
   developerMode: boolean;
-  workspaceRoute?: "session" | "automations";
+  workspaceRoute?: "session" | "automations" | "cockpit"; // KOGNION: cockpit é rota estável como automations
   /** Invoked when the openwork-server settings-changed event fires (the route bumps its settings version). */
   onServerSettingsChanged: () => void;
   /** Receives the local openwork-server host info discovered during refresh. */
@@ -142,6 +143,12 @@ export function useWorkspaceRouteState(input: UseWorkspaceRouteStateInput) {
     if (workspaceRoute === "automations") {
       if (/^\/automations(?:\/|$)/.test(location.pathname)) return;
       navigate(automationsRoute(), options);
+      return;
+    }
+    // KOGNION: /cockpit é destino estável — não normalizar de volta para a sessão
+    if (workspaceRoute === "cockpit") {
+      if (/^\/cockpit(?:\/|$)/.test(location.pathname)) return;
+      navigate(cockpitRoute(), options);
       return;
     }
     navigateToWorkspaceSession(workspaceId, sessionId, options);
