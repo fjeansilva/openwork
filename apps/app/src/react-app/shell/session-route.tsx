@@ -211,10 +211,13 @@ import {
   globalExtensionsRoute,
   legacySessionRoute,
   automationsRoute,
+  cockpitRoute,
   workspaceExtensionsRoute,
   workspaceSessionRoute,
   workspaceSettingsRoute,
 } from "./workspace-routes";
+// KOGNION: Cockpit de métricas como view de primeira classe
+import { CockpitPage } from "@/react-app/domains/cockpit/cockpit-page";
 import { WorkspaceProvider } from "./workspace-provider";
 import type { OpenTarget } from "@/react-app/domains/session/artifacts/open-target";
 import { SettingsSurface } from "./settings-route";
@@ -468,6 +471,8 @@ export function SessionRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const automationsRouteRequested = /^\/automations(?:\/|$)/.test(location.pathname);
+  // KOGNION: detecção da rota do Cockpit
+  const cockpitRouteActive = /^\/cockpit(?:\/|$)/.test(location.pathname);
   const platform = usePlatform();
   const denAuth = useDenAuth();
   const { config: shellConfig } = useShellConfig();
@@ -2626,9 +2631,12 @@ export function SessionRoute() {
           }}
         />
       }
-      primaryTitle={automationsRouteActive ? "Automations" : undefined}
+      primaryTitle={automationsRouteActive ? "Automations" : cockpitRouteActive ? "Cockpit" : undefined}
       primarySlot={automationsRouteActive ? (
         <AutomationsPage providerCatalog={providerCatalog} />
+      ) : cockpitRouteActive ? (
+        // KOGNION: Cockpit de métricas
+        <CockpitPage />
       ) : undefined}
       terminalOpen={terminalOpen}
       onTerminalOpenChange={setTerminalOpen}
@@ -2653,6 +2661,11 @@ export function SessionRoute() {
               navigate(automationsRoute());
             }
           : undefined,
+        // KOGNION: Cockpit no sidebar
+        cockpitActive: cockpitRouteActive,
+        onOpenCockpit: () => {
+          navigate(cockpitRoute());
+        },
         onSelectWorkspace: async (workspaceId) => {
           if (workspaceId === selectedWorkspaceId) return true;
           setLegacySelectedWorkspaceId(workspaceId);

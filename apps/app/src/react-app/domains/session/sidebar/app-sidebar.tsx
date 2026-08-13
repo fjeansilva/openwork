@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Columns2,
   FolderPlus,
+  Gauge,
   LayoutGrid,
   MoreHorizontal,
   Pencil,
@@ -850,6 +851,9 @@ export type AppSidebarProps = {
   automationsActive?: boolean;
   automationsNeedAttention?: boolean;
   onOpenAutomations?: () => void;
+  // KOGNION: Cockpit no sidebar
+  cockpitActive?: boolean;
+  onOpenCockpit?: () => void;
   /** Opens the cross-session message search dialog (Cmd/Ctrl+Shift+F). */
   onOpenSessionSearch?: () => void;
   /** Back/forward across recently viewed conversations, rendered at the top of the sidebar. */
@@ -1161,6 +1165,15 @@ export function AppSidebar(props: AppSidebarProps) {
                   </span>
                 )}
                 onSelect={props.onOpenAutomations}
+              />
+            ) : null}
+            {/* KOGNION: Cockpit de métricas */}
+            {props.onOpenCockpit ? (
+              <SidebarDestination
+                active={props.cockpitActive === true}
+                icon={Gauge}
+                label="Cockpit"
+                onSelect={props.onOpenCockpit}
               />
             ) : null}
             <SidebarDestination

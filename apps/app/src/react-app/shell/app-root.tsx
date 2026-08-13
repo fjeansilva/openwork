@@ -443,6 +443,15 @@ export function AppRoot() {
                   </DevProfiler>
                 }
               />
+              {/* KOGNION: Cockpit de métricas */}
+              <Route
+                path="/cockpit"
+                element={
+                  <DevProfiler id="CockpitRoute">
+                    <SessionRoute />
+                  </DevProfiler>
+                }
+              />
               <Route
                 path="/workspace/:workspaceId/extensions/*"
                 element={

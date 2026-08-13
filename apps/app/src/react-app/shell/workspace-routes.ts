@@ -19,6 +19,11 @@ export function automationsRoute() {
   return "/automations";
 }
 
+// KOGNION: rota do Cockpit (dashboard de métricas do workspace)
+export function cockpitRoute() {
+  return "/cockpit";
+}
+
 export function globalSettingsRoute(tab: SettingsTab) {
   return `/settings/${tab}`;
 }
